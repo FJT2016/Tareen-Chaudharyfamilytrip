@@ -43,6 +43,23 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "4c891d24-801c-4ec0-ac60-ade352dcbd4d"
+      }
+    },
+    "owner": "fjt102016s-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4c891d24-801c-4ec0-ac60-ade352dcbd4d"
     }
   }
 }
