@@ -2,7 +2,7 @@ import { storage } from "@/src/utils/storage";
 
 export const API_URL = "";
 const TOKEN_KEY = "family_token";
-const DB_KEY = "morocco_trip_db_v1";
+const DB_KEY = "morocco_trip_db_v2";
 
 let tokenCache: string | null = null;
 
@@ -92,17 +92,17 @@ const SEED_DB: DB = {
     { id: "pk-4", kind: "pack", day: null, time: null, title: "Swimwear & goggles for heated villa pool", note: null, group: "Kids", done: false, order: 4 },
     { id: "pk-5", kind: "pack", day: null, time: null, title: "Type C/E travel adapters & regular medications", note: null, group: "Health", done: false, order: 5 },
   ],
-  travelers: [
+   travelers: [
     { id: "t-1", name: "Senior 1 (Tap to rename)", group: "Seniors", age: "68", nationality: "IN", order: 1, tickets: [] },
     { id: "t-2", name: "Senior 2 (Tap to rename)", group: "Seniors", age: "65", nationality: "IN", order: 2, tickets: [] },
     { id: "t-3", name: "Adult 1 (Tap to rename)", group: "Adults", age: "42", nationality: "IN", order: 3, tickets: [] },
     { id: "t-4", name: "Adult 2 (Tap to rename)", group: "Adults", age: "40", nationality: "IN", order: 4, tickets: [] },
-    { id: "t-5", name: "Adult 3 (Tap to rename)", group: "Adults", age: "38", nationality: "US", order: 5, tickets: [] },
-    { id: "t-6", name: "Adult 4 (Tap to rename)", group: "Adults", age: "36", nationality: "US", order: 6, tickets: [] },
+    { id: "t-5", name: "Adult 3 (Tap to rename)", group: "Adults", age: "38", nationality: "IN", order: 5, tickets: [] },
+    { id: "t-6", name: "Adult 4 (Tap to rename)", group: "Adults", age: "36", nationality: "IN", order: 6, tickets: [] },
     { id: "t-7", name: "Teenager 1 (Tap to rename)", group: "Teenagers", age: "15", nationality: "US", order: 7, tickets: [] },
-    { id: "t-8", name: "Teenager 2 (Tap to rename)", group: "Teenagers", age: "13", nationality: "IN", order: 8, tickets: [] },
-    { id: "t-9", name: "Kid 1 (Tap to rename)", group: "Kids", age: "10", nationality: "US", order: 9, tickets: [] },
-    { id: "t-10", name: "Kid 2 (Tap to rename)", group: "Kids", age: "8", nationality: "US", order: 10, tickets: [] },
+    { id: "t-8", name: "Teenager 2 (Tap to rename)", group: "Teenagers", age: "13", nationality: "US", order: 8, tickets: [] },
+    { id: "t-9", name: "Kid 1 (Tap to rename)", group: "Kids", age: "10", nationality: "IN", order: 9, tickets: [] },
+    { id: "t-10", name: "Kid 2 (Tap to rename)", group: "Kids", age: "8", nationality: "IN", order: 10, tickets: [] },
   ],
   expenses: [
     { id: "e-1", title: "Marrakech villa (4 nights · 10 guests)", amount_mad: 24000, kind: "estimate", created_at: new Date().toISOString() },
