@@ -38,18 +38,50 @@ export default function TabsLayout() {
     );
   }
   const icon = (name: any) => {
-    const TabIcon = ({ color, size }: { color: string; size: number }) => <Ionicons name={name} size={size} color={color} />;
+    const TabIcon = ({ color, size }: { color: string; size: number }) => (
+      <Ionicons name={name} size={size} color={color} />
+    );
     return TabIcon;
   };
   return (
     <Tabs
-      screenListeners={{ tabPress: () => { Haptics.selectionAsync(); } }}
+      screenListeners={{
+        tabPress: () => {
+          Haptics.selectionAsync();
+        },
+      }}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.brandPrimary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.surfaceSecondary, borderTopColor: colors.border, ...(Platform.OS === "web" ? { height: 64 } : {}) },
+        tabBarStyle:
+          Platform.OS === "web"
+            ? ({
+                position: "fixed",
+                bottom: 20,
+                left: 16,
+                right: 16,
+                maxWidth: 440,
+                marginLeft: "auto",
+                marginRight: "auto",
+                height: 66,
+                borderRadius: 999,
+                backgroundColor: "rgba(255, 255, 255, 0.68)",
+                backdropFilter: "blur(24px) saturate(180%)",
+                WebkitBackdropFilter: "blur(24px) saturate(180%)",
+                borderTopWidth: 1,
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.75)",
+                boxShadow: "0 10px 30px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9)",
+                paddingBottom: 6,
+                paddingTop: 6,
+              } as any)
+            : {
+                backgroundColor: colors.surfaceSecondary,
+                borderTopColor: colors.border,
+              },
         tabBarItemStyle: { alignSelf: "center" },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
         sceneStyle: { backgroundColor: colors.surface },
       }}
     >
