@@ -113,16 +113,36 @@ const SEED_DB: DB = {
   ],
 };
 
+let memoryDB: DB | null = null;
+
 async function loadDB(): Promise<DB> {
-  const saved = await storage.get<DB | null>(DB_KEY, null);
-  if (saved && saved.tasks && saved.travelers && saved.expenses) return saved;
-  await storage.set(DB_KEY, SEED_DB);
-  return JSON.parse(JSON.stringify(SEED_DB));
+  if (memoryDB) return memoryDB;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      const raw = window.localStorage.getItem(DB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.tasks && parsed?.travelers && parsed?.expenses) {
+          memoryDB = parsed;
+          return memoryDB!;
+        }
+      }
+    }
+  } catch {}
+  memoryDB = JSON.parse(JSON.stringify(SEED_DB));
+  await saveDB(memoryDB!);
+  return memoryDB!;
 }
 
 async function saveDB(db: DB) {
-  await storage.set(DB_KEY, db);
+  memoryDB = db;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      window.localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+  } catch {}
 }
+
 
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
